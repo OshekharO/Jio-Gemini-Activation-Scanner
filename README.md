@@ -1,8 +1,10 @@
-# Jio Gemini Activation Scanner (plus build)
+# Jio Gemini Activation Scanner
 
-Fork of [OshekharO/Jio-Gemini-Activation-Scanner](https://github.com/OshekharO/Jio-Gemini-Activation-Scanner)
-that fixes the two things that broke it: a `panels.txt` that rots and a hardcoded
-assumption that every Firebase panel speaks one schema.
+What it is: a scanner that harvests live Firebase panel databases, extracts phone
+numbers from their inboxes, logs into Jio with each number, and attempts to
+claim the Google Gemini activation link. It fixes the two things that broke the
+original: a `panels.txt` that rots and a hardcoded assumption that every Firebase
+panel speaks one schema.
 
 ## What was wrong upstream
 
@@ -135,7 +137,7 @@ The carrier API is the flaky half, not the Firebase half:
   | `subscription/activate/Z0241?source=JIO` | **401 `Not Authorized`** |
 
   `google-ai` is the one that used to return `redirectionURL`, so a 401 there is
-  why this fork can log in and still report `activation_api_failed`. It is not a
+  why the scanner can log in and still report `activation_api_failed`. It is not a
   header problem: the same 401 comes from a real logged-in Chrome, from page
   context, and for every documented variant (POST, query params, `sso-token` /
   `Authorization` / `uniqueId` headers, `x-request-source`). It looks like an
@@ -179,6 +181,6 @@ scoring, OTP extraction, link/coupon harvesting, the activation fallback chain
 ## Credit
 
 Flow and the Jio endpoint set come from OshekharO's original. Schema adapters,
-discovery, retry and pacing are from this fork.
+discovery, retry and pacing are from this build.
 
 Educational use; the databases belong to third parties.
