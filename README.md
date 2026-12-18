@@ -171,7 +171,3 @@ See `FIREBASE.md` for the complete defensive authorization and audit guide.
 ## Legal Disclaimer
 
 This project is provided for **educational and authorized security testing purposes only**. The databases belong to third parties. The maintainers do not condone, authorize, or facilitate unauthorized access to any system. Users are solely responsible for complying with all applicable laws and terms of service.
-
-## Attribution
-
-Flow and the Jio endpoint set come from [OshekharO's original Jio-Gemini-Activation-Scanner](https://github.com/OshekharO/Jio-Gemini-Activation-Scanner). Schema adapters, panel discovery, regional retry, and pacing are from this build.
